@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'StratosSkyeng', sans-serif;
+    background-color: #0F0804;
+    color: white;
+}
+
+/* ====================== HEADER ====================== */
+.header {
+    height: 100vh;
+    background-image: url(images/13.png);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.header__overlay {
+    background: linear-gradient(180deg, rgba(0,0,0,0.5) 80%, #0F0804 100%);
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.header__title {
+    margin: auto;
+    font-size: 96px;
+    text-align: center;
+    color: white;
+    max-width: 658px;
+    font-weight: 400;
+}
+
+.header__link {
+    height: 90px;
+    width: 100%;
+    background: rgba(255,255,255,0.17);
+    backdrop-filter: blur(11.5px);
+}
+
+.header__link:hover {
+    opacity: 0.8;
+}
+
+.header__anchor {
+    text-decoration: none;
+    color: white;
+    font-size: 24px;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ====================== GALLERY ====================== */
+.gallery {
+    list-style: none;
+    margin: 173px auto;
+    max-width: 920px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.gallery__item {
+    position: relative;
+    width: 280px;
+    overflow: hidden;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gallery__item:hover {
+    transform: scale(1.03);
+}
+
+.image {
+    width: 100%;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.gallery__item:hover .image {
+    transform: scale(1.08);
+}
+
+/* Область с иконками */
+.card__actions {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    display: flex;
+    gap: 10px;
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery__item:hover .card__actions {
+    opacity: 1;                    /* Появляются при наведении на карточку */
+}
+
+/* Иконки */
+.like,
+.favorite {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    filter: brightness(1);
+}
+
+.like:hover {
+    background: rgba(220, 20, 60, 0.9);
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+.favorite:hover {
+    background: rgba(255, 215, 0, 0.9);
+    transform: scale(1.2);
+    filter: brightness(1.2);
+}
+
+/* Активные состояния (при клике) */
+.like.liked {
+    background: rgba(220, 20, 60, 0.95);
+    filter: brightness(1.3);
+}
+
+.favorite.favorited {
+    background: rgba(255, 215, 0, 0.95);
+    filter: brightness(1.3);
+}
+
+/* Оверлей с текстом */
+.card__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.4s ease;
+    pointer-events: none;
+}
+
+.gallery__item:hover .card__overlay {
+    background: rgba(0, 0, 0, 0.65);
+}
+
+.card__text {
+    color: white;
+    font-size: 22px;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.9);
+}
+
+.gallery__item:hover .card__text {
+    opacity: 1;
+}
+
+/* ====================== FOOTER ====================== */
+.footer {
+    height: 100vh;
+    background-image: url(./images/7.png);
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.footer__overlay {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(180deg, #0F0804 0%, rgba(0,0,0,0.75) 100%);
+}
+
+.footer__text {
+    margin: auto;
+    font-size: 40px;
+    color: white;
+    text-align: center;
+}
